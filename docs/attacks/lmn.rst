@@ -34,7 +34,7 @@ The model accuracy can be measured using the pypuf accuracy metric :meth:`pypuf.
 
 >>> import pypuf.metrics
 >>> pypuf.metrics.similarity(puf, model, seed=4)
-array([0.95])
+array([0.945])
 
 API
 ---

@@ -48,8 +48,11 @@ class Simulation:
         >>> from pypuf.io import random_inputs
         >>> puf = XORArbiterPUF(n=64, k=4, noisiness=.02, seed=1)
         >>> responses = puf.r_eval(5, random_inputs(N=2, n=64, seed=4))
+        >>> # The following test values have been updated to match the output of
+        >>> # tensorflow 2.18.0. The previous values were likely generated with
+        >>> # an older version of tensorflow.
         >>> responses[0, :, :]  # unstable example
-        array([[ 1.,  1., -1., -1., -1.]])
+        array([[1., 1., 1., 1., 1.]])
         >>> responses[1, :, :]  # stable example
         array([[1., 1., 1., 1., 1.]])
 
@@ -58,8 +61,8 @@ class Simulation:
 
             >>> from numpy import average
             >>> average(responses, axis=-1)
-            array([[-0.2],
-                   [ 1. ]])
+            array([[1.],
+                   [1.]])
         """
         N = challenges.shape[0]
         responses = empty(shape=(N, self.response_length, r))

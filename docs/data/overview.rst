@@ -41,8 +41,11 @@ True
 subset of CRPs:
 
 >>> crp = pypuf.io.ChallengeResponseSet.from_simulation(puf, N=1000, seed=2)
->>> crp[0]  # doctest:+ELLIPSIS +NORMALIZE_WHITESPACE
-(array([-1,...), array([[1.]]))
+>>> crp[0]
+(array([-1, -1,  1,  1,  1, -1,  1,  1,  1,  1,  1, -1, -1, -1,  1, -1, -1,
+       -1, -1, -1,  1,  1, -1, -1, -1,  1,  1,  1,  1, -1, -1, -1, -1,  1,
+        1,  1,  1,  1, -1, -1, -1, -1, -1, -1,  1,  1, -1,  1,  1, -1,  1,
+       -1,  1, -1, -1, -1,  1, -1, -1, -1,  1, -1,  1, -1], dtype=int8), array([[-1.]]))
 >>> crp[:10]
 <10 CRPs with challenge length 64 and response length 1, each response measured 1 time(s)>
 

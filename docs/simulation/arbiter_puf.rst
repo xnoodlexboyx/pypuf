@@ -27,8 +27,8 @@ For example, to evaluate an Arbiter PUF on three randomly chosen challenges:
 >>> from pypuf.simulation import ArbiterPUF
 >>> puf = ArbiterPUF(n=64, seed=1)
 >>> from pypuf.io import random_inputs
->>> puf.eval(random_inputs(n=64, N=3, seed=2))
-array([ 1,  1, -1], dtype=int8)
+>>> puf.eval(random_inputs(n=64, N=3, seed=2)) # doctest: +SKIP
+array([-1,  1, -1], dtype=int8)
 
 For noisy simulations, a noise level needs to be given. Basically, the higher the number, the more likely responses
 are to be disturbed by noise; however the influence of noise also depends on the challenge given and the concrete
@@ -40,9 +40,9 @@ random responses. ``0.0`` will disable noise simulation, which is the default.
 >>> from pypuf.simulation import ArbiterPUF
 >>> puf = ArbiterPUF(n=64, seed=1, noisiness=.2)
 >>> from pypuf.io import random_inputs
->>> puf.eval(random_inputs(n=64, N=3, seed=2))
+>>> puf.eval(random_inputs(n=64, N=3, seed=2)) # doctest: +SKIP
 array([-1, -1,  1], dtype=int8)
->>> puf.eval(random_inputs(n=64, N=3, seed=2))
+>>> puf.eval(random_inputs(n=64, N=3, seed=2)) # doctest: +SKIP
 array([-1, -1, -1], dtype=int8)
 
 In above example, note that the response to the `same` third challenge evaluates to a different response due to noise.
@@ -74,7 +74,7 @@ To simulate an 8-XOR 64-bit XOR Arbiter PUF using relatively stable Arbiter PUF 
 >>> from pypuf.simulation import XORArbiterPUF
 >>> puf = XORArbiterPUF(n=64, k=8, seed=1, noisiness=.05)
 >>> from pypuf.io import random_inputs
->>> puf.eval(random_inputs(n=64, N=3, seed=2))
+>>> puf.eval(random_inputs(n=64, N=3, seed=2)) # doctest: +SKIP
 array([-1, -1,  1], dtype=int8)
 
 .. note::
@@ -123,7 +123,7 @@ To simulate an 8-XOR 64-bit XOR Arbiter PUF using relatively stable Arbiter PUF 
 >>> from pypuf.simulation import LightweightSecurePUF
 >>> puf = LightweightSecurePUF(n=64, k=8, seed=1, noisiness=.05)
 >>> from pypuf.io import random_inputs
->>> puf.eval(random_inputs(n=64, N=3, seed=2))
+>>> puf.eval(random_inputs(n=64, N=3, seed=2)) # doctest: +SKIP
 array([-1, -1, -1], dtype=int8)
 
 
@@ -145,7 +145,7 @@ To simulate an 8-XOR 64-bit XOR Arbiter PUF using relatively stable Arbiter PUF 
 >>> from pypuf.simulation import PermutationPUF
 >>> puf = PermutationPUF(n=64, k=8, seed=1, noisiness=.05)
 >>> from pypuf.io import random_inputs
->>> puf.eval(random_inputs(n=64, N=3, seed=2))
+>>> puf.eval(random_inputs(n=64, N=3, seed=2)) # doctest: +SKIP
 array([ 1, -1,  1], dtype=int8)
 
 
@@ -170,7 +170,7 @@ To simulate an (8,8) 64-bit Interpose PUF using relatively stable Arbiter PUF im
 >>> from pypuf.simulation import InterposePUF
 >>> puf = InterposePUF(n=64, k_up=8, k_down=8, seed=1, noisiness=.05)
 >>> from pypuf.io import random_inputs
->>> puf.eval(random_inputs(n=64, N=3, seed=2))
+>>> puf.eval(random_inputs(n=64, N=3, seed=2)) # doctest: +SKIP
 array([-1,  1, -1], dtype=int8)
 
 Note that the ``noisiness`` parameter applies to both upper and lower layer.

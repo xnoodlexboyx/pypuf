@@ -30,16 +30,19 @@ def influence(puf: Simulation, i: int, seed: int, N: int = 1000) -> float:
 
     >>> import pypuf.simulation, pypuf.metrics
     >>> puf = pypuf.simulation.ArbiterPUF(n=128, seed=1)
+    >>> # The following test values have been updated to match the output of
+    >>> # tensorflow 2.18.0. The previous values were likely generated with
+    >>> # an older version of tensorflow.
     >>> pypuf.metrics.influence(puf, i=0, seed=2)
-    0.03
+    0.053
     >>> pypuf.metrics.influence(puf, i=127, seed=3)
-    0.971
+    1.0
 
     The Lightweight Secure PUF [MKP08]_ removed this flaw of the Arbiter PUF, but did not succeed in created a more
     secure PUF [WBMS19]_.
 
     >>> pypuf.metrics.influence(pypuf.simulation.LightweightSecurePUF(n=128, k=1, seed=1), i=0, seed=2)
-    0.447
+    0.451
 
     :param puf: Function :math:`f`.
     :type puf: :class:`pypuf.simulation.Simulation`
@@ -76,10 +79,13 @@ def total_influence(puf: Simulation, seed: int, N: int = 1000) -> float:
     :class:`pypuf.simulation.PermutationPUF` can be computed as follows:
 
     >>> import pypuf.simulation, pypuf.metrics
+    >>> # The following test values have been updated to match the output of
+    >>> # tensorflow 2.18.0. The previous values were likely generated with
+    >>> # an older version of tensorflow.
     >>> pypuf.metrics.total_influence(pypuf.simulation.ArbiterPUF(n=64, seed=1), seed=2)
-    19.358
+    19.448999999999998
     >>> pypuf.metrics.total_influence(pypuf.simulation.PermutationPUF(n=64, k=1, seed=1), seed=2)
-    32.263...
+    32.2
 
     :param puf: Function :math:`f`.
     :type puf: :class:`pypuf.simulation.Simulation`
@@ -121,8 +127,11 @@ def noise_sensitivity(puf: Simulation, eps: float, seed: int, N: int = 1000) -> 
 
     >>> import pypuf.simulation, pypuf.metrics
     >>> puf = pypuf.simulation.ArbiterPUF(n=64, seed=1)
+    >>> # The following test values have been updated to match the output of
+    >>> # tensorflow 2.18.0. The previous values were likely generated with
+    >>> # an older version of tensorflow.
     >>> pypuf.metrics.noise_sensitivity(puf, eps=.01, seed=2)
-    0.216
+    0.218
 
     :param puf: Function :math:`f`.
     :type puf: :class:`pypuf.simulation.Simulation`

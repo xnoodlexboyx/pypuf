@@ -40,7 +40,7 @@ will be about 91% *on average*:
 >>> import pypuf.simulation, pypuf.io, pypuf.attack, pypuf.metrics
 >>> puf = pypuf.simulation.ArbiterPUF(n=64, noisiness=.25, seed=3)
 >>> pypuf.metrics.reliability(puf, seed=3).mean()
-0.908...
+0.9079930795847752
 
 We then create a CRP set using the *average* value of responses to 500 challenges, based on 5 measurements:
 
@@ -64,7 +64,7 @@ this prediction needs to be thresholded to either -1 or 1:
 To measure the resulting model accuracy, we use :meth:`pypuf.metrics.similarity`:
 
 >>> pypuf.metrics.similarity(puf, model, seed=4)
-array([0.902])
+array([0.904])
 
 
 Modeling Attack on Integrated Optical PUFs [RHUWDFJ13]_
